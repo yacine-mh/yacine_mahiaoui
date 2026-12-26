@@ -21,64 +21,94 @@
   const row = (o, cls = "") =>
     `<li class="row ${cls}"><span class="row-icon">${icon(o.icon)}</span><div><strong>${esc(o.title)}</strong><span>${text(o.text)}</span></div></li>`;
 
-  const pages = ["home", "about", "projects", "experience", "certifications", "contact"];
-  const cap = s => s[0].toUpperCase() + s.slice(1);
+  // Which sections are shown, in which order, and their names in the menu. Home always comes first.
+  const all = ["home", "about", "projects", "experience", "certifications", "contact"];
+  const chosenSections = (C.sections || all.map(id => ({ id, menu: id[0].toUpperCase() + id.slice(1), show: true })))
+    .filter(s => all.includes(s.id) && (s.show || s.id === "home"))
+    .sort((x, y) => (y.id === "home") - (x.id === "home"));
+  const pages = chosenSections.map(s => s.id);
+  const has = id => pages.includes(id);
+
+  // Texts of the buttons and of the contact form
+  const B = {
+    viewProjects: "View My Projects", downloadCv: "Download CV", contactMe: "Contact Me", viewProject: "View Project",
+    openProject: "Open project", viewCertificate: "View Certificate", verifyOnline: "Verify online", verified: "Verified",
+    email: "Email", formName: "Your Name", formEmail: "Your Email", formSubject: "Subject", formMessage: "Your Message",
+    formSend: "Send Message", ...C.buttons,
+  };
+
+  // Colours
+  const root = document.documentElement.style, theme = C.theme || {};
+  if (theme.main) {
+    root.setProperty("--navy", theme.main);
+    root.setProperty("--navy-dark", `color-mix(in srgb, ${theme.main} 76%, black)`);
+  }
+  if (theme.accent) {
+    root.setProperty("--blue", theme.accent);
+    root.setProperty("--tint", `color-mix(in srgb, ${theme.accent} 15%, white)`);
+  }
 
   document.title = C.pageTitle;
 
   $("#nav").innerHTML = `<div class="wrap nav-in">
     <a class="brand" href="#home">${mark}<span>${esc(C.name)}</span></a>
-    <nav id="menu" aria-label="Main">${pages.map(p => `<a href="#${p}">${cap(p)}</a>`).join("")}</nav>
-    <a class="in" href="${esc(C.linkedin)}" ${ext} aria-label="LinkedIn profile"><b>in</b></a>
+    <nav id="menu" aria-label="Main">${chosenSections.map(s => `<a href="#${s.id}">${esc(s.menu)}</a>`).join("")}</nav>
+    ${C.linkedin ? `<a class="in" href="${esc(C.linkedin)}" ${ext} aria-label="LinkedIn profile"><b>in</b></a>` : ""}
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon("menu")}</button>
   </div>`;
 
   const { home: h, about: a, projects: p, experience: e, certifications: c, contact: k } = C;
 
-  $("#main").innerHTML = `
+  const cvButton = cls => C.cv ? `<a class="btn ${cls}" href="${esc(C.cv)}" download>${icon("download")} ${esc(B.downloadCv)}</a>` : "";
+
+  const html = {
+  home: `
   <section id="home" class="hero has-slant">
-    ${photo(h.image)}
+    ${h.animated && !h.image ? '<div class="slant"></div>' : photo(h.image)}
     <div class="wrap hero-text">
       ${label(h.label)}${title(h.title, "h1")}
       <p class="sub">${text(h.subtitle)}</p>
       <p class="tags">${h.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>
       <div class="btns">
-        <a class="btn primary" href="#projects">View My Projects ${icon("arrow-right")}</a>
-        <a class="btn" href="${esc(C.cv)}" download>${icon("download")} Download CV</a>
+        ${has("projects") ? `<a class="btn primary" href="#projects">${esc(B.viewProjects)} ${icon("arrow-right")}</a>` : ""}
+        ${cvButton("")}
       </div>
     </div>
     <ul class="wrap highlights">${h.highlights.map(o => row(o)).join("")}</ul>
-  </section>
+  </section>`,
 
+  about: `
   <section id="about"><div class="wrap">
     <div class="about">
       <div>
         ${label(a.label)}${title(a.title)}
         <p class="lead">${text(a.text)}</p>
         <div class="btns">
-          <a class="btn primary" href="${esc(C.cv)}" download>${icon("download")} Download CV</a>
-          <a class="btn" href="#contact">${icon("mail")} Contact Me</a>
+          ${cvButton("primary")}
+          ${has("contact") ? `<a class="btn" href="#contact">${icon("mail")} ${esc(B.contactMe)}</a>` : ""}
         </div>
       </div>
       <div class="card glance"><h3>${esc(a.glanceTitle)}</h3><ul>${a.glance.map(o => row(o, "boxed")).join("")}</ul></div>
     </div>
     <h3 class="skills-title">${mark}${esc(a.skillsTitle)}</h3>
     <ul class="skills">${a.skills.map(s => `<li>${icon(s.icon)}${esc(s.name)}</li>`).join("")}</ul>
-  </div></section>
+  </div></section>`,
 
+  projects: `
   <section id="projects" class="${p.image ? "has-slant" : ""}">
     ${photo(p.image)}
     <div class="wrap">
       <div class="head">${label(p.label)}${title(p.title)}<p class="lead">${esc(p.text)}</p></div>
       <div class="grid">${p.items.map((x, i) => `
         <article class="card project">
-          <div class="thumb"><img src="${esc(x.image)}" alt="" loading="lazy"><span>${esc(x.tag)}</span></div>
+          <div class="thumb">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ""}${x.tag ? `<span>${esc(x.tag)}</span>` : ""}</div>
           <div class="body"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>
-          <button class="more" data-project="${i}" aria-label="View project: ${esc(x.title)}">View Project ${icon("arrow-right")}</button></div>
+          <button class="more" data-project="${i}" aria-label="${esc(B.viewProject)}: ${esc(x.title)}">${esc(B.viewProject)} ${icon("arrow-right")}</button></div>
         </article>`).join("")}</div>
     </div>
-  </section>
+  </section>`,
 
+  experience: `
   <section id="experience"><div class="wrap exp">
     <div>
       ${label(e.label)}${title(e.title)}
@@ -87,8 +117,9 @@
     </div>
     <div class="groups">${e.groups.map(g => `<div class="group"><h3 class="group-title">${esc(g.title)}</h3><ol class="timeline">${g.items.map(x => `
       <li><div class="card"><div><time>${esc(x.date)}</time><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></div>${x.tag ? `<span class="pill">${esc(x.tag)}</span>` : ""}</div></li>`).join("")}</ol></div>`).join("")}</div>
-  </div></section>
+  </div></section>`,
 
+  certifications: `
   <section id="certifications" class="${c.image ? "has-slant" : ""}">
     ${photo(c.image)}
     <div class="wrap">
@@ -97,37 +128,40 @@
         <article class="card cert${x.image ? " with-image" : ""}">
           ${x.image ? `<div class="cert-image"><img src="${esc(x.image)}" alt="" loading="lazy"></div>` : ""}
           <div class="cert-body">
-          <div class="cert-top"><span class="issuer">${esc(x.issuer)}</span>${x.verified ? `<span class="pill ok">${icon("check")} Verified</span>` : ""}</div>
+          <div class="cert-top"><span class="issuer">${esc(x.issuer)}</span>${x.verified ? `<span class="pill ok">${icon("check")} ${esc(B.verified)}</span>` : ""}</div>
           <h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>
           <div class="cert-foot"><span>${icon("calendar")} ${esc(x.date)}</span>${x.image
-            ? `<button class="btn small cover" data-certificate="${i}" aria-label="View certificate: ${esc(x.title)}">View Certificate ${icon("arrow-right")}</button>`
+            ? `<button class="btn small cover" data-certificate="${i}" aria-label="${esc(B.viewCertificate)}: ${esc(x.title)}">${esc(B.viewCertificate)} ${icon("arrow-right")}</button>`
             : x.link
-            ? `<a class="btn small" href="${esc(x.link)}" ${ext} aria-label="View credential: ${esc(x.title)}">View Credential ${icon("arrow-up-right")}</a>`
-            : `<span class="btn small off" title="Link not added yet">View Credential ${icon("arrow-up-right")}</span>`}</div>
+            ? `<a class="btn small" href="${esc(x.link)}" ${ext} aria-label="${esc(B.verifyOnline)}: ${esc(x.title)}">${esc(B.verifyOnline)} ${icon("arrow-up-right")}</a>`
+            : ""}</div>
           </div>
         </article>`).join("")}</div>
     </div>
-  </section>
+  </section>`,
 
+  contact: `
   <section id="contact">
-    <div class="corner"><img src="${esc(k.image)}" alt="" loading="lazy"></div>
+    ${k.image ? `<div class="corner"><img src="${esc(k.image)}" alt="" loading="lazy"></div>` : ""}
     <div class="wrap contact">
       <div>
         ${label(k.label)}${title(k.title)}
         <p class="lead">${esc(k.text)}</p>
-        <ul class="lines">${[{ icon: "mail", title: "Email", text: k.email, url: "mailto:" + k.email }, ...k.links].map(o =>
+        <ul class="lines">${[...(k.email ? [{ icon: "mail", title: B.email, text: k.email, url: "mailto:" + k.email }] : []), ...k.links].map(o =>
           `<li><a class="row" href="${esc(o.url)}" ${o.url.startsWith("http") ? ext : ""}><span class="row-icon">${icon(o.icon)}</span><div><strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></div></a></li>`).join("")}</ul>
       </div>
       <form class="card" id="form">
         <h3>${esc(k.formTitle)}</h3>
-        <label><span>Your Name *</span><input name="name" autocomplete="name" required></label>
-        <label><span>Your Email *</span><input name="email" type="email" autocomplete="email" required></label>
-        <label class="full"><span>Subject</span><input name="subject"></label>
-        <label class="full"><span>Your Message *</span><textarea name="message" rows="5" required></textarea></label>
-        <div class="full send"><button class="btn primary">Send Message ${icon("arrow-right")}</button><p id="status" role="status"></p></div>
+        <label><span>${esc(B.formName)} *</span><input name="name" autocomplete="name" required></label>
+        <label><span>${esc(B.formEmail)} *</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="full"><span>${esc(B.formSubject)}</span><input name="subject"></label>
+        <label class="full"><span>${esc(B.formMessage)} *</span><textarea name="message" rows="5" required></textarea></label>
+        <div class="full send"><button class="btn primary">${esc(B.formSend)} ${icon("arrow-right")}</button><p id="status" role="status"></p></div>
       </form>
     </div>
-  </section>`;
+  </section>`,
+  };
+  $("#main").innerHTML = pages.map(id => html[id]).join("");
 
   $("#footer").innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} ${esc(C.name)}</span>${C.photoCredits.length
     ? `<span>Photos: ${C.photoCredits.map(x => `<a href="${esc(x.url)}" ${ext}>${esc(x.text)}</a>`).join(", ")}</span>` : ""}</div>`;
@@ -203,12 +237,12 @@
     if (!b) return;
     const x = p.items[b.dataset.project];
     modal.innerHTML = `<button class="close" aria-label="Close">${icon("x")}</button>
-      ${x.photos?.length ? gallery(x.photos) : `<img src="${esc(x.image)}" alt="">`}
-      <div class="modal-body"><span class="pill">${esc(x.tag)}</span><h2 id="modal-title">${esc(x.title)}</h2>
+      ${x.photos?.length ? gallery(x.photos) : x.image ? `<img src="${esc(x.image)}" alt="">` : ""}
+      <div class="modal-body">${x.tag ? `<span class="pill">${esc(x.tag)}</span>` : ""}<h2 id="modal-title">${esc(x.title)}</h2>
       <p>${esc(x.text)}</p>${x.details ? `<p>${esc(x.details)}</p>` : ""}
       ${x.tools?.length ? `<ul class="skills">${x.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${x.files?.length ? `<div class="btns">${x.files.map(f => `<a class="btn" href="${esc(f.file)}" ${ext}>${esc(f.name)} ${icon("arrow-up-right")}</a>`).join("")}</div>` : ""}
-      ${x.link ? `<a class="btn primary" href="${esc(x.link)}" ${ext}>Open project ${icon("arrow-up-right")}</a>` : ""}</div>`;
+      ${x.link ? `<a class="btn primary" href="${esc(x.link)}" ${ext}>${esc(B.openProject)} ${icon("arrow-up-right")}</a>` : ""}</div>`;
     modal.className = x.photos?.length ? "modal wide" : "modal";
     if (x.photos?.length) startGallery(x.photos);
     modal.showModal();
@@ -223,7 +257,7 @@
     modal.innerHTML = `<button class="close" aria-label="Close">${icon("x")}</button>
       <img src="${esc(x.image)}" alt="Certificate ${esc(x.title)}, ${esc(x.text)}, ${esc(x.date)}">
       <div class="cert-bar"><div><h2 id="modal-title">${esc(x.title)}</h2><p>${esc(x.text)} · ${esc(x.date)}</p></div>
-      ${x.link ? `<a class="btn small" href="${esc(x.link)}" ${ext}>Verify online ${icon("arrow-up-right")}</a>` : ""}</div>`;
+      ${x.link ? `<a class="btn small" href="${esc(x.link)}" ${ext}>${esc(B.verifyOnline)} ${icon("arrow-up-right")}</a>` : ""}</div>`;
     modal.showModal();
     modal.scrollTop = 0;
   });
@@ -232,7 +266,7 @@
   });
 
   // Contact form
-  $("#form").addEventListener("submit", async ev => {
+  $("#form")?.addEventListener("submit", async ev => {
     ev.preventDefault();
     const f = ev.target, d = new FormData(f), status = $("#status"), btn = $("button", f);
     if (!k.formEndpoint) {

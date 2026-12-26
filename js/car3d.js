@@ -2,12 +2,14 @@
 (() => {
   if (!CONTENT.home.animated || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Things you can change
-  const SPEED = 7;          // how fast the car drives (ground, wheels and air all follow it)
-  const TURN = 0.16;        // how far the camera swings by itself (0 = still)
-  const MOUSE = 0.35;       // how far the camera follows the mouse (0 = off)
+  // Change these in content.js (home, car) or in the admin page
+  const set = { speed: 7, turn: 0.16, mouse: 0.35, ...CONTENT.home.car };
+  const SPEED = set.speed;          // how fast the car drives (ground, wheels and air all follow it)
+  const TURN = set.turn;        // how far the camera swings by itself (0 = still)
+  const MOUSE = set.mouse;       // how far the camera follows the mouse (0 = off)
 
   const frame = document.querySelector(".hero .slant");
+  if (!frame) return;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });

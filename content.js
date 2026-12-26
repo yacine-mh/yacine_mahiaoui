@@ -12,6 +12,7 @@
 const CONTENT = {
   name: "Yacine MAHIAOUI",
   pageTitle: "Yacine MAHIAOUI | Mechanical Engineering Portfolio",
+  description: "Portfolio of Yacine MAHIAOUI, mechanical engineering student: CAD design, simulation and Formula Student projects.",
   cv: "assets/cv.pdf",                       // replace this file with your real CV
   linkedin: "https://www.linkedin.com/in/yacine-mahiaoui",
 
@@ -30,6 +31,7 @@ const CONTENT = {
     image: "assets/img/cfd-car.jpg",
     // true: a moving 3D car is shown. Set to false when you use your own picture above.
     animated: true,
+    car: { speed: 7, turn: 0.16, mouse: 0.35 },
     highlights: [
       { icon: "graduation-cap", title: "Mechanical Engineering", text: "ENPO" },
       { icon: "layers",         title: "CAD & Design",           text: "SolidWorks" },
@@ -168,6 +170,25 @@ const CONTENT = {
     // To receive messages directly, create a free form on formspree.io and paste
     // its address here, like "https://formspree.io/f/abcdwxyz".
     formEndpoint: "",
+  },
+
+
+  // ---------- Settings (the admin page changes these for you) ----------
+  sections: [
+    { id: "home", menu: "Home", show: true },
+    { id: "about", menu: "About", show: true },
+    { id: "projects", menu: "Projects", show: true },
+    { id: "experience", menu: "Experience", show: true },
+    { id: "certifications", menu: "Certifications", show: true },
+    { id: "contact", menu: "Contact", show: true },
+  ],
+  theme: { main: "#0b3a7a", accent: "#1d4ea8", animations: true },
+  buttons: {
+    viewProjects: "View My Projects", downloadCv: "Download CV", contactMe: "Contact Me",
+    viewProject: "View Project", openProject: "Open project",
+    viewCertificate: "View Certificate", verifyOnline: "Verify online", verified: "Verified",
+    email: "Email", formName: "Your Name", formEmail: "Your Email", formSubject: "Subject",
+    formMessage: "Your Message", formSend: "Send Message",
   },
 
   // Only needed if you add a photo whose licence asks for a credit, for example:

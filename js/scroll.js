@@ -10,7 +10,7 @@
   fit();
 
   // Visitors who ask their system for less motion get a still page.
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (CONTENT.theme?.animations === false || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // Content rises in once, the first time it comes on screen.
   const seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {

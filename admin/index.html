@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="admin-token" content="__TOKEN__">
+<title>Portfolio admin</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <strong class="logo"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M10 1h6L6 23H0zM23 1h6L19 23h-6z"/></svg>Portfolio admin</strong>
+  <p id="state" role="status">Loading…</p>
+  <button class="btn" id="see" aria-pressed="false">Preview</button>
+  <a class="btn" href="../" id="open-site" target="_blank" rel="noopener">Open site</a>
+  <button class="btn" id="discard" disabled>Discard</button>
+  <button class="btn" id="save" disabled>Save</button>
+  <button class="btn primary" id="publish" disabled>Publish</button>
+</header>
+<div class="layout">
+  <nav id="pages" aria-label="Admin pages"></nav>
+  <main id="form"><p class="loading">Loading…</p></main>
+  <section class="preview" aria-label="Preview">
+    <div class="preview-bar"><strong>Preview</strong>
+      <div class="switch" role="group" aria-label="Preview size"><button data-width="1366" aria-pressed="true">Computer</button><button data-width="390" aria-pressed="false">Phone</button></div>
+    </div>
+    <div class="screen" id="screen"></div>
+  </section>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" id="toast" role="alert" hidden></div>
+<script src="../js/icons.js"></script>
+<script src="content-format.js"></script>
+<script src="key.js"></script>
+<script src="remote.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
