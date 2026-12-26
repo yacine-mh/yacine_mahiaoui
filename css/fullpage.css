@@ -1,0 +1,83 @@
+/* Page layout and scroll effects (loaded after style.css) */
+/* Space above and below each section: change --gap to adjust it */
+:root { --gap: 44px; }
+section, #contact { padding-block: var(--gap); }
+.hero { padding-block: 24px 36px; min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; }
+section > .wrap { width: 100%; }
+.nav { margin-bottom: -1px; }
+
+.slant img { will-change: transform; transform: translateY(var(--shift, 0)) scale(1.16); }
+.reveal { opacity: 0; }
+.reveal.seen { animation: rise .45s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 45ms) both; }
+.timeline.draw::before { transform: scaleY(0); transform-origin: top; }
+.timeline.draw.seen::before { transform: none; transition: transform .8s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media print { .reveal { opacity: 1; animation: none; } }
+
+@media (min-width: 1001px) {
+  .hero { justify-content: space-between; --photo: max(340px, calc(100svh - var(--nav-h) - 200px)); }
+  .hero .slant { height: var(--photo); }
+  .hero-text { min-height: var(--photo); display: flex; flex-direction: column; justify-content: center; padding-block: 0; }
+}
+
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .hero { --photo: max(300px, calc(100svh - var(--nav-h) - 270px)); }
+}
+
+/* Laptop screens: tighter spacing */
+@media (min-width: 1001px) and (max-height: 880px) {
+  :root { --nav-h: 66px; --gap: 36px; }
+  body { font-size: 16px; line-height: 1.5; }
+  .hero { padding-block: 24px 28px; }
+  .highlights { margin-top: 24px; }
+  .title { font-size: clamp(32px, 3.2vw, 46px); margin-top: 10px; }
+  h1.title { font-size: clamp(40px, 4.4vw, 64px); }
+  .lead { margin-top: 12px; }
+  h3, h4 { font-size: 20px; }
+  .groups { gap: 24px; }
+  .group-title { font-size: 22px; margin-bottom: 12px; }
+  .btn { min-height: 48px; font-size: 16px; }
+  .btns { margin-top: 20px; }
+  .glance { padding-block: 18px 20px; }
+  .glance ul { gap: 11px; margin-top: 12px; }
+  .boxed .row-icon { width: 54px; height: 46px; font-size: 22px; }
+  .skills-title { margin-top: 26px; font-size: 24px; }
+  .skills { margin-top: 14px; }
+  .skills li { min-height: 48px; }
+  #projects .slant, #certifications .slant { top: 24px; height: 160px; }
+  .has-slant .head { min-height: 146px; }
+  .grid { margin-top: 20px; }
+  .thumb { height: clamp(120px, 20vh, 165px); }
+  .body { padding: 26px 26px 4px; }
+  .thumb span { left: 26px; }
+  .body p { font-size: 15px; margin-top: 5px; }
+  .more { min-height: 44px; }
+  .lines { margin-top: 16px; }
+  .lines li { padding-block: 8px; }
+  .timeline { gap: 14px; }
+  .timeline .card { padding-block: 11px 13px; }
+  #form { gap: 11px 18px; padding: 18px 30px 20px; }
+  #form h3 { font-size: 22px; }
+  #form label span { margin-bottom: 3px; }
+  input, textarea { padding-block: 8px; }
+  textarea { min-height: 90px; height: 96px; }
+  .footer .wrap { padding-block: 13px; }
+}
+
+/* On computers every section fills the screen, with its content in the middle */
+@media (min-width: 1001px) {
+  section { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; }
+  #contact { min-height: calc(100svh - var(--nav-h) - var(--footer-h, 50px)); }
+}
+
+@media (min-width: 1001px) and (max-height: 880px) {
+  .cert-image { max-height: clamp(130px, 25vh, 200px); padding: 10px; }
+  .cert-body { padding-block: 16px; }
+  .cert h3 { margin-top: 10px; }
+  .cert-foot { padding-top: 10px; }
+}
+
+/* With only two projects the cards are wider, so their pictures are taller */
+@media (min-width: 1001px) {
+  #projects .grid:has(> :nth-child(2):last-child) .thumb { height: clamp(170px, 28vh, 320px); }
+}
