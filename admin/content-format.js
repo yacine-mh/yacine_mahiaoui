@@ -18,7 +18,7 @@ const DEFAULTS = {
     groups: [{ title: "", items: [{ date: "", title: "", text: "", tag: "" }] }],
   },
   certifications: { label: "", title: [""], text: "", image: "", items: [{ issuer: "", title: "", text: "", date: "", verified: false, image: "", link: "" }] },
-  contact: { label: "", title: [""], text: "", image: "", email: "", links: [{ icon: "linkedin", title: "", text: "", url: "" }], formTitle: "", formEndpoint: "" },
+  contact: { label: "", title: [""], text: "", image: "", email: "", links: [{ icon: "linkedin", title: "", text: "", url: "" }], showForm: true, formTitle: "", formEndpoint: "" },
   sections: [{ id: "", menu: "", show: true }],
   theme: { main: "#0b3a7a", accent: "#1d4ea8", animations: true },
   buttons: {
@@ -76,6 +76,7 @@ const NOTES = {
   school: "These names become links to the school's website on Home and in About (longest name first).",
   "home.animated": "true: the moving 3D car. false: the picture above.",
   "projects.items": '"photos", "details", "files", "tools" and "link" appear in the window of each project.',
+  "contact.showForm": "true: shows the message form.",
   "contact.formEndpoint": 'Empty: the visitor\'s email app opens. To receive messages directly, paste a formspree.io address.',
   sections: "Order, menu names and visibility of the sections.",
 };

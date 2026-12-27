@@ -14,7 +14,7 @@ const CONTENT = {
   pageTitle: "Yacine MAHIAOUI | Mechanical Engineering Portfolio",
   description: "Portfolio of Yacine MAHIAOUI, mechanical engineering student: CAD design, simulation and Formula Student projects.",
   cv: "assets/cv.pdf",                       // replace this file with your real CV
-  linkedin: "https://www.linkedin.com/in/yacine-mahiaoui",
+  linkedin: "https://www.linkedin.com/in/yacine-mahiaoui-2b6b0736b/",
 
   // These names become links to the school's website wherever they appear on Home and in About.
   // If you change how the school is written, change it here too (longest name first).
@@ -160,11 +160,12 @@ const CONTENT = {
     title: ["Let’s", "Connect"],
     text: "I’m always open to discussing new opportunities, collaborations, or engineering projects. Feel free to reach out — I’ll be happy to get in touch.",
     image: "assets/img/blueprint.svg",
-    email: "yacine.mahiaoui@outlook.com",
+    email: "yacine.mahiaoui@etu.enp-oran.dz",
     links: [
-      { icon: "linkedin", title: "LinkedIn", text: "linkedin.com/in/yacine-mahiaoui", url: "https://www.linkedin.com/in/yacine-mahiaoui" },
-      { icon: "github",   title: "GitHub",   text: "github.com/yacine-mahiaoui",      url: "https://github.com/yacine-mahiaoui" },
+      { icon: "linkedin", title: "LinkedIn", text: "linkedin.com/in/yacine-mahiaoui-2b6b0736b", url: "https://www.linkedin.com/in/yacine-mahiaoui-2b6b0736b/" },
+      { icon: "github",   title: "GitHub",   text: "github.com/yacine-mh", url: "https://github.com/yacine-mh" },
     ],
+    showForm: false,      // true: shows the message form
     formTitle: "Send a Message",
     // Empty: the button opens the visitor's email app with the message filled in.
     // To receive messages directly, create a free form on formspree.io and paste

@@ -143,21 +143,21 @@
   contact: `
   <section id="contact">
     ${k.image ? `<div class="corner"><img src="${esc(k.image)}" alt="" loading="lazy"></div>` : ""}
-    <div class="wrap contact">
+    <div class="wrap contact${k.showForm === false ? " no-form" : ""}">
       <div>
         ${label(k.label)}${title(k.title)}
         <p class="lead">${esc(k.text)}</p>
         <ul class="lines">${[...(k.email ? [{ icon: "mail", title: B.email, text: k.email, url: "mailto:" + k.email }] : []), ...k.links].map(o =>
           `<li><a class="row" href="${esc(o.url)}" ${o.url.startsWith("http") ? ext : ""}><span class="row-icon">${icon(o.icon)}</span><div><strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></div></a></li>`).join("")}</ul>
       </div>
-      <form class="card" id="form">
+      ${k.showForm === false ? "" : `<form class="card" id="form">
         <h3>${esc(k.formTitle)}</h3>
         <label><span>${esc(B.formName)} *</span><input name="name" autocomplete="name" required></label>
         <label><span>${esc(B.formEmail)} *</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="full"><span>${esc(B.formSubject)}</span><input name="subject"></label>
         <label class="full"><span>${esc(B.formMessage)} *</span><textarea name="message" rows="5" required></textarea></label>
         <div class="full send"><button class="btn primary">${esc(B.formSend)} ${icon("arrow-right")}</button><p id="status" role="status"></p></div>
-      </form>
+      </form>`}
     </div>
   </section>`,
   };
