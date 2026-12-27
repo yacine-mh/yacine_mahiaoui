@@ -3,7 +3,14 @@
 // The same password also unlocks the GitHub key, which is stored encrypted.
 window.RemoteAdmin = (() => {
   const F = ContentFormat;
-  let cfg = window.ADMIN_KEY, token = "", keyBits = null;
+  // On GitHub Pages the address says which repository this is, so renaming it does not break the admin
+  const here = () => {
+    const owner = location.hostname.match(/^([\w-]+)\.github\.io$/i)?.[1];
+    if (!owner) return {};
+    const folder = location.pathname.split("/admin/")[0].split("/").filter(Boolean)[0];
+    return { repo: `${owner}/${folder || location.hostname}` };
+  };
+  let cfg = { ...window.ADMIN_KEY, ...here() }, token = "", keyBits = null;
   let head = "", tree = [], source = "", index = "", content = null, staged = null, draft = null;
   const added = new Map(), removed = new Set();      // files waiting to be published
   const links = new Map();                           // file path -> address of its data in this browser
@@ -75,7 +82,7 @@ window.RemoteAdmin = (() => {
     try {
       const answer = await gh("/contents/admin/key.js", { anonymous: true });
       const found = JSON.parse(read64(answer.content).match(/ADMIN_KEY = (\{[\s\S]*\});/)[1]);
-      if (found.hash && found.salt && found.rounds) cfg = { ...found, api: cfg.api };
+      if (found.hash && found.salt && found.rounds) cfg = { ...found, api: cfg.api, ...here() };
     } catch { /* the copy that came with the page is used */ }
   };
   const enter = async password => {
